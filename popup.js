@@ -39,16 +39,12 @@ document.addEventListener('DOMContentLoaded', function() {
   copyToggle.addEventListener('change', function() {
     const enabled = copyToggle.checked;
     chrome.storage.sync.set({ enableCopy: enabled }, function() {
-      if (enabled) {
-        applyToActiveTab({ type: 'enable_copy' }, function(res) {
-          if (res && res.message) {
-            setStatus(res.message);
-          }
-        });
-      } else {
-        applyToActiveTab({ type: 'disable_copy' });
-        setStatus('Copy Mode: OFF');
+      if (chrome.runtime.lastError) {
+        copyToggle.checked = !enabled;
+        setStatus('Could not save the Copy setting.');
+        return;
       }
+      setStatus(enabled ? 'Copy enabled' : 'Copy disabled');
     });
   });
 

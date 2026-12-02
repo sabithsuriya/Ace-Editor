@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Ace Editor",
   "version": "2.3",
-  "description": "Ace Editor v1.5 \u2014 ACE editor injection with copy/edit helpers.",
+  "description": "Paste code into Ace editors and use copy and editing helpers.",
   "default_locale": "en",
   "permissions": [
     "activeTab",
@@ -23,7 +23,7 @@
     "default_popup": "popup.html",
     "default_title": "Ace Editor",
     "default_icon": {
-      "48": "icons/icon-48.png"
+      "128": "icons/icon-128.png"
     }
   },
   "background": {
@@ -56,6 +56,6 @@
     }
   ],
   "icons": {
-    "48": "icons/icon-48.png"
+    "128": "icons/icon-128.png"
   }
 }
